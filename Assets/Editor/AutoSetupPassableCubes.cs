@@ -2,19 +2,11 @@ using UnityEngine;
 using UnityEditor;
 using Oculus.Interaction;
 
-[InitializeOnLoad]
 public class AutoSetupPassableCubes
 {
-    static AutoSetupPassableCubes()
-    {
-        EditorApplication.delayCall += RunSetup;
-    }
-
+    [MenuItem("Tools/Meeting Room/Maintenance/Setup Passable Props")]
     static void RunSetup()
     {
-        if (SessionState.GetBool("AutoPassableSetupDone2", false)) return;
-        SessionState.SetBool("AutoPassableSetupDone2", true);
-
         Material propMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/GeneratedBoardroom/MeetingPropMat.mat");
 
         GameObject[] allObjects = Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None);

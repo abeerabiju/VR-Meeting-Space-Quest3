@@ -2,19 +2,11 @@ using UnityEngine;
 using UnityEditor;
 using Oculus.Interaction;
 
-[InitializeOnLoad]
 public class SpawnAndConfigureProps
 {
-    static SpawnAndConfigureProps()
-    {
-        EditorApplication.delayCall += RunSetup;
-    }
-
+    [MenuItem("Tools/Meeting Room/Maintenance/Spawn And Configure Props")]
     static void RunSetup()
     {
-        if (SessionState.GetBool("PropsSetupDone3", false)) return;
-        SessionState.SetBool("PropsSetupDone3", true);
-
         // Path to the official Meta Building Block Grabbable Cube
         string prefabPath = "Packages/com.meta.xr.sdk.interaction.ovr/Editor/Blocks/InteractableItems/Prefabs/[BB] Grabbable Cube.prefab";
         GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);

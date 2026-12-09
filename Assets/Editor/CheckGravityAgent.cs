@@ -1,19 +1,11 @@
 using UnityEngine;
 using UnityEditor;
 
-[InitializeOnLoad]
 public class CheckGravityAgent
 {
-    static CheckGravityAgent()
-    {
-        EditorApplication.delayCall += Run;
-    }
-
+    [MenuItem("Tools/Meeting Room/Maintenance/Check Prop Gravity")]
     static void Run()
     {
-        if (SessionState.GetBool("CheckGravityDone", false)) return;
-        SessionState.SetBool("CheckGravityDone", true);
-
         GameObject[] cubes = Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None);
         foreach (GameObject go in cubes)
         {

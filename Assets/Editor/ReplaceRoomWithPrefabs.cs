@@ -2,21 +2,8 @@ using UnityEngine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 
-[InitializeOnLoad]
 public class ReplaceRoomWithPrefabs
 {
-    static ReplaceRoomWithPrefabs()
-    {
-        EditorApplication.delayCall += AutoRunOnLoad;
-    }
-
-    private static void AutoRunOnLoad()
-    {
-        if (SessionState.GetBool("RoomFurnitureReplaced_AutoDone_V7", false)) return;
-        SessionState.SetBool("RoomFurnitureReplaced_AutoDone_V7", true);
-        ExecuteReplacement();
-    }
-
     [MenuItem("Tools/Meeting Room/Replace Room Furniture With Prefabs")]
     public static void ManualReplacement()
     {

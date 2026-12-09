@@ -1,19 +1,11 @@
 using UnityEngine;
 using UnityEditor;
 
-[InitializeOnLoad]
 public class CleanupProps
 {
-    static CleanupProps()
-    {
-        EditorApplication.delayCall += Run;
-    }
-
+    [MenuItem("Tools/Meeting Room/Maintenance/Cleanup Props")]
     static void Run()
     {
-        if (SessionState.GetBool("CleanupPropsDone", false)) return;
-        SessionState.SetBool("CleanupPropsDone", true);
-
         GameObject[] allObjects = Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None);
         GameObject keeper = null;
         int deletedCount = 0;

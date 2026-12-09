@@ -2,29 +2,10 @@ using UnityEngine;
 using UnityEditor;
 using System.IO;
 
-[InitializeOnLoad]
 public class FurniturePrefabBuilder
 {
     private const string PrefabFolder = "Assets/Prefabs/Furniture";
     private const string MaterialFolder = "Assets/Materials/GeneratedBoardroom";
-
-    static FurniturePrefabBuilder()
-    {
-        EditorApplication.delayCall += EnsurePrefabsExist;
-    }
-
-    private static void EnsurePrefabsExist()
-    {
-        if (SessionState.GetBool("FurniturePrefabsBuilt", false)) return;
-        SessionState.SetBool("FurniturePrefabsBuilt", true);
-
-        if (!File.Exists($"{PrefabFolder}/ConferenceChair.prefab") ||
-            !File.Exists($"{PrefabFolder}/BoardroomTable.prefab") ||
-            !File.Exists($"{PrefabFolder}/ExecutiveSofa.prefab"))
-        {
-            BuildAllPrefabs();
-        }
-    }
 
     [MenuItem("Tools/Meeting Room/Generate Furniture Prefabs (Realistic)")]
     public static void BuildAllPrefabs()

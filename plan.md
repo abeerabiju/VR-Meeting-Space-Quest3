@@ -47,6 +47,8 @@ Risk: **Low** = isolated, easy to revert · **Med** = touches scene/prefab/setti
 
 ### A. Blockers — make the project open safely (recommended first)
 
+> **Status 2026-12-09:** A1–A6 **approved and applied** (static only, not yet compiled in Unity). Static checks: no duplicate GUIDs, every `.cs` file and folder under `Assets/` has a `.meta`, the 6 recovered GUIDs each resolve to exactly one `.meta`, no `[InitializeOnLoad]` left in project scripts (except the URP template's `TutorialInfo/.../ReadmeEditor.cs`, which only selects the Readme and was left alone). A7–A8 still pending (Editor steps).
+
 | # | File | Problem | Proposed change | Risk | Where |
 |---|---|---|---|---|---|
 | A1 | `Assets/Scripts/Whiteboard/WhiteboardPen.cs.meta`, `WhiteboardCanvas.cs.meta`, `WhiteboardClearButton.cs.meta`, `Assets/Scripts/Session/MeetingSessionManager.cs.meta`, `MeetingTabletUI.cs.meta`, `MeetingTabletButton.cs.meta` (new) | `.meta` missing; references in scene/prefabs point to GUIDs that do not exist → Missing Script. | Recreate each `.meta` with the **original GUID** recovered from the references: WhiteboardPen `f2c834fa6eaa5bf4c9e862252d610a63`, WhiteboardCanvas `cddb617fbc63b5e47924d611b58cdea1`, WhiteboardClearButton `b2831b56536b7b945a2d6c42b1ccfff1`, MeetingSessionManager `b47479d3554ab17448fc6b7b0ab342b3`, MeetingTabletUI `271677dda82802644a12d384bbcc1d3e`, MeetingTabletButton `990e43f64402f4c47937d412c373a206`. Each GUID was found consistently and is not used by any other asset. | Low | Static |
