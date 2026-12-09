@@ -97,6 +97,22 @@ Risk: **Low** = isolated, easy to revert · **Med** = touches scene/prefab/setti
 
 ## 4. Decisions needed from you / the professor
 
+### Decided (2026-12-09)
+
+| # | Decision | Reason / source |
+|---|---|---|
+| D-1 | **Networking framework: Unity Netcode for GameObjects (NGO)**, with Meta Building Blocks (Network Manager, Networked Avatar). Photon Fusion kept as a later option (e.g. if Meta's Fusion-only Player Voice Chat block is wanted). | Professor allowed NGO or Fusion. NGO chosen: Meta's NGO Custom Matchmaking supports passwords (Fusion version: `SupportsRoomPassword => false`); NGO host can approve/remove clients and end the meeting (Meta's Fusion blocks use Shared mode); NGO 2.2.0 already installed; single provider. |
+| D-2 | **No Data Use Checkup (DUC), Meta App ID left empty.** Avatars = Meta **sample (preset) avatars**; two fixed test avatars. No Friends Matchmaking, no Player Name Tag, no personal avatars. | Professor: closed system, no responsibility for Meta user data. Meta: "Apps that don't use these Platform SDK features do not need a DUC." Verified in `com.meta.xr.sdk.core` 205.0.0: `AvatarSpawnerNGO` → `PlatformInit` failure paths return `IsEntitled=false` → `OculusId=0` → sample avatar from zip. Expect harmless "Failed to initialize OvrPlatform" log. |
+| D-3 | **Stage 1 (now): same-Wi-Fi direct connection (IP + port), no Unity Cloud link.** Own simple Join UI (host shows its local IP; guests enter it; optional password via NGO `ConnectionApproval`). | Simplest closed setup, no accounts. Lets us build/test avatars, host removal, end-meeting message, whiteboard, props. |
+| D-4 | **Stage 2 (later): remote meetings** — professor to choose **Unity Relay (+ Meta Custom Matchmaking, needs free Unity Cloud link)** or a **university-hosted NGO server**. Only the connection layer changes; Stage 1 work is reused. | Remote play across different networks needs a reachable middle server (NAT). |
+| D-5 | **Host = meeting creator.** If the host leaves (normally or by crash/disconnect) the meeting ends; others see "The host ended the meeting" / "Connection to the host was lost — the meeting has ended". Host migration deferred. | User decision (Q3). |
+
+**Effect on section 3:** C1 becomes "replace Auto Matchmaking with own direct-connection Join UI (Stage 1); Custom Matchmaking/Relay or server in Stage 2". Platform Init block and Auto Matchmaking block to be removed from the scene (Editor step, with A7).
+
+**Known risks to test first:** Networked Avatar input uses `OVRInput`/`OVRPlugin`; Meta's doc says its input manager did not support the Unity OpenXR plugin before Core v76 / Avatars v35.2 (we have 205 / 40.0.1, project uses the OpenXR loader) → verify head/hand tracking of avatars on device. Avatar zips still missing (A8). Avatars SDK 40.0.1 is the final release (no further fixes).
+
+### Still open
+
 1. **Remote connection:** Is Unity Gaming Services (Relay / Multiplayer Services) acceptable? It is a Unity service, not third-party like Photon, but it requires a Unity Cloud project link. Alternative for early testing: LAN IP connection (no cloud).
 2. **Invite-only meaning:** room code + password (Custom Matchmaking), or Quest friends invites (Friends Matchmaking, needs Meta App ID + Platform setup)?
 3. **Host:** whoever creates the room, or a fixed person?
