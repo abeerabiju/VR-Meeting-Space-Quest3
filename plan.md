@@ -111,6 +111,25 @@ Risk: **Low** = isolated, easy to revert · **Med** = touches scene/prefab/setti
 
 **Known risks to test first:** Networked Avatar input uses `OVRInput`/`OVRPlugin`; Meta's doc says its input manager did not support the Unity OpenXR plugin before Core v76 / Avatars v35.2 (we have 205 / 40.0.1, project uses the OpenXR loader) → verify head/hand tracking of avatars on device. Avatar zips still missing (A8). Avatars SDK 40.0.1 is the final release (no further fixes).
 
+### Progress log
+
+| Date | Item | Status |
+|---|---|---|
+| 2026-12-09 | A1–A6 | Done (`5d8a7a0`). Confirmed on the university PC: project opens in 6000.3.24f1, no Missing Script. |
+| 2026-12-09 | A7 | Done. Broken `[BuildingBlock] NetworkManager` prefab instance removed + Auto Matchmaking disabled in Unity (`b4c9444`); duplicate `[BuildingBlock] Networked Avatar` prefab instance (caused two `LocalAvatar`s / two pairs of hands) removed by scripted YAML edit, verified: deletions only, 0 unresolved local references. 3 extra `Main Camera` objects still present (left for a later Editor check). |
+| 2026-12-09 | A8 | Done on test PC: importing Avatars "Sample Scenes" restored `StreamingAssets/BehaviorAssets` zips. Sample needs a one-line patch for Platform SDK 207 → new `Assets/Editor/AvatarSamplePatcher.cs` (menu, not auto-run) + `FIX-AVATAR-SAMPLE-ERRORS.md` update. Menu item not yet tested in Unity. |
+| 2026-12-09 | C8 | Decided **remove**; `Room_BuiltInAvatars` removed by scripted YAML edit (no script references). |
+| 2026-12-09 | Test (Quest 3 via Link) | Room visible, thumbstick locomotion, grabbing, whiteboard drawing work. Start Host → sample avatar spawned (hands visible; legs hidden in first person is normal). |
+
+### New items (from the 2026-12-09 test)
+
+| # | Item | Notes |
+|---|---|---|
+| E1 | **Meeting tablet within reach** | User requirement: the tablet must be reachable from the user's position (e.g. per seat on the table, wrist/summon). Design to be decided. |
+| E2 | **Possible double hands** | After removing the duplicate avatar, check whether avatar hands and the rig's hand/controller visuals overlap; if so, hide the rig visuals while the avatar is active. |
+| E3 | **Teleport targets** | Fixed teleport points at seats and in front of the whiteboard (users should not walk physically; boundary limits). |
+| E4 | **Package-version note** | Interaction SDK 207.0.1 with interaction.ovr 205.0.0 — grabbing works, so no change now; revisit only if interaction bugs appear. |
+
 ### Still open
 
 1. **Remote connection:** Is Unity Gaming Services (Relay / Multiplayer Services) acceptable? It is a Unity service, not third-party like Photon, but it requires a Unity Cloud project link. Alternative for early testing: LAN IP connection (no cloud).
