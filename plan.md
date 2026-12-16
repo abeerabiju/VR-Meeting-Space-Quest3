@@ -120,6 +120,8 @@ Risk: **Low** = isolated, easy to revert · **Med** = touches scene/prefab/setti
 | 2026-12-09 | A8 | Done on test PC: importing Avatars "Sample Scenes" restored `StreamingAssets/BehaviorAssets` zips. Sample needs a one-line patch for Platform SDK 207 → new `Assets/Editor/AvatarSamplePatcher.cs` (menu, not auto-run) + `FIX-AVATAR-SAMPLE-ERRORS.md` update. Menu item not yet tested in Unity. |
 | 2026-12-09 | C8 | Decided **remove**; `Room_BuiltInAvatars` removed by scripted YAML edit (no script references). |
 | 2026-12-09 | Test (Quest 3 via Link) | Room visible, thumbstick locomotion, grabbing, whiteboard drawing work. Start Host → sample avatar spawned (hands visible; legs hidden in first person is normal). |
+| 2026-12-16 | Stage 1 join (Option A) | Written on branch `stage1-join`, **not tested yet**. Same-Wi-Fi only, no cloud: host broadcasts a UDP beacon, guest finds it and asks to join, host taps Accept/Decline on the tablet (NGO connection approval, `Pending`). Remove guest, lock room, end meeting, leave meeting, host-left/connection-lost messages, participant list sent to guests, seat placement (host at `Spawn_Head`, guests at side seats). Also: tablet buttons ignore loose props (part of C7); Android manifest gets INTERNET / network-state / Wi-Fi-multicast permissions, `ForceInternetPermission: 1` (part of B2). How to test: `STAGE1-TEST-CHECKLIST.md`. |
+| 2026-12-16 | Decision | Stage 1 = same Wi-Fi, auto-find + host approval (user chose Option A). Stage 2 (Unity Relay or university server) still waits for the professor. |
 
 ### New items (from the 2026-12-09 test)
 

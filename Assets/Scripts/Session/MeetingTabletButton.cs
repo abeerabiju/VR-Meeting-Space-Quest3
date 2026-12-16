@@ -57,6 +57,8 @@ public class MeetingTabletButton : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (other.transform.IsChildOf(transform.root)) return;
+        // Ignore loose props (markers, eraser, notepad...): only hands/controllers should press tablet buttons.
+        if (other.GetComponentInParent<PassableObject>() != null) return;
         TriggerAction();
     }
 
