@@ -34,6 +34,30 @@ No Meta account data is used. Names are made locally ("Guest-1234").
 2. Put both devices on that hotspot. If you test with the PC, turn the Windows network to **Private** and allow Unity through the **Windows Firewall** when Windows asks.
 3. Get the branch: `git fetch` then `git checkout stage1-join`, or download the branch ZIP from GitHub (choose the `stage1-join` branch first).
 
+## Update 2026-12-16: test with ONE headset and ONE PC (no hotspot needed)
+
+Both copies of the app run on the same PC, so no Wi-Fi or hotspot is needed.
+
+1. **Make the guest copy:** File > Build Profiles > **Windows** > Build. Save it in a folder such as `Builds/Guest` (outside `Assets`).
+   Do not switch the project's platform permanently; switch back to Android afterwards if you change it.
+2. **Start the host:** press Play in the Unity Editor (headset on, Link connected). Press **1** on the keyboard (or tap Start Meeting on the tablet).
+3. **Start the guest:** double-click the built `.exe`. It opens as a normal window **without VR** (so it does not take the headset away from the Editor). Click into the window and press **2** (Join).
+4. **Back on the host:** press **3** (Accept), or tap Accept on the tablet in VR.
+5. Try the rest with the keys: 5 Remove guest, 6 Lock, 7 End meeting, 8 Leave, 4 Decline, 9 Cancel.
+6. If Windows Firewall asks about Unity or the `.exe`, click **Allow**.
+
+Keys (Editor and Windows builds only, never in the Quest app):
+
+| Key | Action | Key | Action |
+|---|---|---|---|
+| 1 | Start meeting (host) | 6 | Lock / unlock room |
+| 2 | Join meeting (guest) | 7 | End meeting |
+| 3 | Accept request | 8 | Leave meeting |
+| 4 | Decline request | 9 | Cancel search / join |
+| 5 | Remove last guest | F1 | Hide / show the help box |
+
+A help box in the top-left corner of the window shows the keys, the current state and the attendees.
+
 ## Ways to test (easiest first)
 
 | Setup | Host | Guest |

@@ -129,10 +129,11 @@ public sealed class MeetingDiscovery : IDisposable
 
     public void Dispose() => Stop();
 
-    /// <summary>255.255.255.255 plus the directed broadcast address of every active IPv4 network.</summary>
+    /// <summary>255.255.255.255, the directed broadcast address of every active IPv4 network, and 127.0.0.1
+    /// (so a second copy of the app on the same PC always finds the meeting, even with no network).</summary>
     private static List<IPAddress> GetBroadcastAddresses()
     {
-        var result = new List<IPAddress> { IPAddress.Broadcast };
+        var result = new List<IPAddress> { IPAddress.Broadcast, IPAddress.Loopback };
         try
         {
             foreach (NetworkInterface ni in NetworkInterface.GetAllNetworkInterfaces())
