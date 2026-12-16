@@ -58,6 +58,17 @@ Keys (Editor and Windows builds only, never in the Quest app):
 
 A help box in the top-left corner of the window shows the keys, the current state and the attendees.
 
+## Update 2026-12-16 (2): simpler one-PC test
+
+The first one-PC try said "No meeting found". Now there is a key that skips the search:
+
+1. Editor: Play, click the Game window, press **1** (help box: "Hosting").
+2. Guest `.exe` (now opens as a normal 1280x720 window, shows the room; move with WASD / arrows, turn with Q/E): press **0** = join on this PC.
+3. Editor: press **3** (accept).
+4. Screenshot both windows. Then Editor: **7** (end) and screenshot the guest.
+
+Key **2** (search the Wi-Fi) is still there for the later two-headset test.
+
 ## Ways to test (easiest first)
 
 | Setup | Host | Guest |

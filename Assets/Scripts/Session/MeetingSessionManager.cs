@@ -354,8 +354,23 @@ public class MeetingSessionManager : MonoBehaviour
         Notify();
     }
 
+    /// <summary>Test helper: join a meeting hosted on this same PC (skips the Wi-Fi search).</summary>
+    public void JoinOnThisPC()
+    {
+        if (State != SessionState.Idle && State != SessionState.Searching) return;
+        _discovery.Stop();
+        ConnectToHost(new MeetingDiscovery.FoundMeeting
+        {
+            Address = "127.0.0.1",
+            Port = gamePort,
+            Locked = false,
+            SessionName = sessionName
+        });
+    }
+
     private void ConnectToHost(MeetingDiscovery.FoundMeeting found)
     {
+        Debug.Log($"[MeetingSession] Connecting to {found.Address}:{found.Port} (\"{found.SessionName}\")");
         _discovery.Stop();
         NetworkManager net = Net;
         if (!PrepareNetwork(net, found.Address, found.Port)) return;

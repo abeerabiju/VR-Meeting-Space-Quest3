@@ -44,6 +44,7 @@ public sealed class MeetingDiscovery : IDisposable
         _sender.EnableBroadcast = true;
         _nextBeaconTime = 0f;
         _sendErrorLogged = false;
+        Debug.Log("[MeetingDiscovery] Announcing the meeting on: " + string.Join(", ", GetBroadcastAddresses()) + $" (UDP port {DiscoveryPort})");
     }
 
     /// <summary>Call every frame while hosting; sends at most one beacon per second.</summary>
@@ -81,6 +82,7 @@ public sealed class MeetingDiscovery : IDisposable
         _listener = new UdpClient();
         _listener.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
         _listener.Client.Bind(new IPEndPoint(IPAddress.Any, DiscoveryPort));
+        Debug.Log($"[MeetingDiscovery] Listening for meetings on UDP port {DiscoveryPort}");
     }
 
     /// <summary>Returns true when a beacon from a meeting host has been received.</summary>
@@ -98,6 +100,7 @@ public sealed class MeetingDiscovery : IDisposable
                 string[] parts = Encoding.UTF8.GetString(data).Split(new[] { '|' }, 4);
                 if (parts.Length == 4 && parts[0] == ProtocolTag && ushort.TryParse(parts[1], out ushort port))
                 {
+                    Debug.Log($"[MeetingDiscovery] Found a meeting at {from.Address}");
                     meeting = new FoundMeeting
                     {
                         Address = from.Address.ToString(),
